@@ -12,7 +12,6 @@
   --notice-bg: #fff2d6;
   --notice-border: #c98a1c;
   --shadow: 0 1px 2px rgba(18, 51, 48, 0.08), 0 8px 24px rgba(18, 51, 48, 0.10);
-  --watermark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='300' viewBox='0 0 420 300'%3E%3Ctext x='0' y='60' transform='rotate(-28 0 60)' font-family='sans-serif' font-size='26' fill='rgba(18,51,48,0.05)'%3E%E5%8F%8B%E7%9C%BE16%E9%9D%92%E7%A0%A5%20%E5%90%88%E7%B4%84%E5%AF%A9%E9%96%B1%E7%AF%84%E6%9C%AC%3C/text%3E%3Ctext x='-180' y='210' transform='rotate(-28 -180 210)' font-family='sans-serif' font-size='26' fill='rgba(18,51,48,0.05)'%3E%E5%8F%8B%E7%9C%BE16%E9%9D%92%E7%A0%A5%20%E5%90%88%E7%B4%84%E5%AF%A9%E9%96%B1%E7%AF%84%E6%9C%AC%3C/text%3E%3Ctext x='200' y='260' transform='rotate(-28 200 260)' font-family='sans-serif' font-size='26' fill='rgba(18,51,48,0.05)'%3E%E5%8F%8B%E7%9C%BE16%E9%9D%92%E7%A0%A5%20%E5%90%88%E7%B4%84%E5%AF%A9%E9%96%B1%E7%AF%84%E6%9C%AC%3C/text%3E%3C/svg%3E");
   --max-w: 780px;
   --fs-scale: 1;
 }
@@ -32,7 +31,6 @@
     --notice-bg: #332710;
     --notice-border: #d3a15e;
     --shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 8px 24px rgba(0, 0, 0, 0.4);
-    --watermark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='300' viewBox='0 0 420 300'%3E%3Ctext x='0' y='60' transform='rotate(-28 0 60)' font-family='sans-serif' font-size='26' fill='rgba(220,241,236,0.06)'%3E%E5%8F%8B%E7%9C%BE16%E9%9D%92%E7%A0%A5%20%E5%90%88%E7%B4%84%E5%AF%A9%E9%96%B1%E7%AF%84%E6%9C%AC%3C/text%3E%3Ctext x='-180' y='210' transform='rotate(-28 -180 210)' font-family='sans-serif' font-size='26' fill='rgba(220,241,236,0.06)'%3E%E5%8F%8B%E7%9C%BE16%E9%9D%92%E7%A0%A5%20%E5%90%88%E7%B4%84%E5%AF%A9%E9%96%B1%E7%AF%84%E6%9C%AC%3C/text%3E%3Ctext x='200' y='260' transform='rotate(-28 200 260)' font-family='sans-serif' font-size='26' fill='rgba(220,241,236,0.06)'%3E%E5%8F%8B%E7%9C%BE16%E9%9D%92%E7%A0%A5%20%E5%90%88%E7%B4%84%E5%AF%A9%E9%96%B1%E7%AF%84%E6%9C%AC%3C/text%3E%3C/svg%3E");
   }
 }
 
@@ -50,7 +48,6 @@
   --notice-bg: #332710;
   --notice-border: #d3a15e;
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 8px 24px rgba(0, 0, 0, 0.4);
-  --watermark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='300' viewBox='0 0 420 300'%3E%3Ctext x='0' y='60' transform='rotate(-28 0 60)' font-family='sans-serif' font-size='26' fill='rgba(220,241,236,0.06)'%3E%E5%8F%8B%E7%9C%BE16%E9%9D%92%E7%A0%A5%20%E5%90%88%E7%B4%84%E5%AF%A9%E9%96%B1%E7%AF%84%E6%9C%AC%3C/text%3E%3Ctext x='-180' y='210' transform='rotate(-28 -180 210)' font-family='sans-serif' font-size='26' fill='rgba(220,241,236,0.06)'%3E%E5%8F%8B%E7%9C%BE16%E9%9D%92%E7%A0%A5%20%E5%90%88%E7%B4%84%E5%AF%A9%E9%96%B1%E7%AF%84%E6%9C%AC%3C/text%3E%3Ctext x='200' y='260' transform='rotate(-28 200 260)' font-family='sans-serif' font-size='26' fill='rgba(220,241,236,0.06)'%3E%E5%8F%8B%E7%9C%BE16%E9%9D%92%E7%A0%A5%20%E5%90%88%E7%B4%84%E5%AF%A9%E9%96%B1%E7%AF%84%E6%9C%AC%3C/text%3E%3C/svg%3E");
 }
 
 :root[data-theme="light"] {
@@ -353,28 +350,49 @@ footer.page-end {
   opacity: 0.8;
 }
 
-/* Document reading area gets the tiled watermark behind the text. */
-.doc-wrap {
-  position: relative;
+/* Page-stack viewer: each contract page is rendered exactly as the
+   source PDF (including watermark, baked into the image itself), so
+   layout, blanks, and tables can never reflow or break. */
+.page-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  margin-top: 18px;
 }
 
-.doc-wrap::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image: var(--watermark);
-  background-repeat: repeat;
-  pointer-events: none;
-  z-index: 0;
+.doc-page {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  padding: 10px;
+  overflow-x: auto;
+  scroll-margin-top: 20px;
 }
 
-.doc-wrap > * {
-  position: relative;
-  z-index: 1;
+.doc-page img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+  transition: width 0.15s ease;
+}
+
+.page-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  color: var(--ink-faint);
+  margin-bottom: 6px;
+  text-align: center;
+}
+
+html[data-zoom="wide"] .doc-page img {
+  width: 165%;
+  max-width: none;
 }
 
 @media print {
   .topbar, details.toc, .qr-box, footer.page-end { display: none; }
   main { max-width: 100%; }
-  h2 { break-after: avoid; }
+  .doc-page { break-inside: avoid; border: none; box-shadow: none; padding: 0; }
 }

@@ -7,8 +7,8 @@
 <link rel="stylesheet" href="assets/style.css">
 <script>
 (function(){
-  var saved = localStorage.getItem('fontsize');
-  if (saved === 'large') document.documentElement.setAttribute('data-fontsize', 'large');
+  var saved = localStorage.getItem('zoom');
+  if (saved === 'wide') document.documentElement.setAttribute('data-zoom', 'wide');
 })();
 </script>
 </head>
@@ -18,25 +18,25 @@
     <span class="case-name">友眾16青砥</span>
   </div>
   <div class="fontsize-toggle">
-  <button id="fs-standard" type="button">標準字體</button>
-  <button id="fs-large" type="button">放大字體</button>
+  <button id="fs-standard" type="button">標準大小</button>
+  <button id="fs-large" type="button">放大顯示</button>
 </div>
 </div>
 <main>
   <h1>合約審閱本</h1>
   <div class="review-banner">
     歡迎審閱「友眾16青砥」預售屋買賣契約
-    <small>依消費者保護法規定，契約審閱期間至少五日，請於審閱期間內詳閱以下契約全文。</small>
+    <small>依消費者保護法規定，契約審閱期間至少五日，請於審閱期間內詳閱以下契約全文。內容為原始 PDF 逐頁掃描，版面與紙本完全一致。</small>
   </div>
 
   <a class="home-card" href="land-contract.html">
     <div class="title">預定土地買賣契約書</div>
-    <div class="desc">土地標示、面積找補、履約保證機制、付款與貸款條件、稅費負擔、違約處罰等全部條款</div>
+    <div class="desc">土地標示、面積找補、履約保證機制、付款與貸款條件、稅費負擔、違約處罰等全部條款（共 16 頁）</div>
   </a>
 
   <a class="home-card" href="house-contract.html">
     <div class="title">預定房屋買賣契約書</div>
-    <div class="desc">房屋與停車位標示、建材設備表、開工與交屋期限、保固範圍、貸款約定、違約處罰等全部條款及附件</div>
+    <div class="desc">房屋與停車位標示、建材設備表、開工與交屋期限、保固範圍、貸款約定、違約處罰等全部條款及附件（共 36 頁）</div>
   </a>
 
   <div class="qr-box">
@@ -45,7 +45,7 @@
   </div>
 </main>
 <footer class="page-end">
-  本頁為合約審閱電子版，僅供買方審閱參考，正式簽約以紙本契約書為準。友眾16青砥 合約審閱範本
+  本頁為合約審閱電子版，僅供買方審閱參考，正式簽約以紙本契約書為準。
 </footer>
 <script>
 (function(){
@@ -53,18 +53,18 @@
   var btnStd = document.getElementById('fs-standard');
   var btnLg = document.getElementById('fs-large');
   function sync(){
-    var large = root.getAttribute('data-fontsize') === 'large';
-    btnStd.classList.toggle('active', !large);
-    btnLg.classList.toggle('active', large);
+    var wide = root.getAttribute('data-zoom') === 'wide';
+    btnStd.classList.toggle('active', !wide);
+    btnLg.classList.toggle('active', wide);
   }
   btnStd.addEventListener('click', function(){
-    root.removeAttribute('data-fontsize');
-    localStorage.setItem('fontsize', 'standard');
+    root.removeAttribute('data-zoom');
+    localStorage.setItem('zoom', 'standard');
     sync();
   });
   btnLg.addEventListener('click', function(){
-    root.setAttribute('data-fontsize', 'large');
-    localStorage.setItem('fontsize', 'large');
+    root.setAttribute('data-zoom', 'wide');
+    localStorage.setItem('zoom', 'wide');
     sync();
   });
   sync();
